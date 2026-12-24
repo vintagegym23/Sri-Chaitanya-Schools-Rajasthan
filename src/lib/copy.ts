@@ -11,3 +11,16 @@ export function admissionsBadge(): string {
   const session = pending(site.admissionSession, '[session to be confirmed]');
   return session ? `Admissions open for ${session}` : 'Admissions open';
 }
+
+const words = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
+
+/** "Six" for 6, as the design writes small counts at the start of a sentence. */
+export function numberWord(n: number): string {
+  return words[n] ?? String(n);
+}
+
+/** "For 2027–28." in development / with a session; null in production without one. */
+export function admissionsSessionSentence(): string | null {
+  const session = pending(site.admissionSession, '[session to be confirmed]');
+  return session ? `For ${session}.` : null;
+}

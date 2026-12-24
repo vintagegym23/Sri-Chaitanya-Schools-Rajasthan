@@ -30,3 +30,12 @@ export const unnamedBranchNumbers: number[] = Array.from(
 /** Classes offered by a branch, for the class drop-downs. */
 export const stagesFor = (b: Branch) =>
   b.hasSenior ? ['Nursery', 'Primary', 'Middle', 'Senior'] : ['Nursery', 'Primary', 'Middle'];
+
+/** Line under the hero name: "Jaipur, Rajasthan", or "Rajasthan" when the city is the branch. */
+export const branchArea = (b: Branch) => (b.city && b.city !== b.name ? `${b.city}, ${site.region}` : site.region);
+
+/** "tel:" link for a phone number written for people, e.g. "+91 75208 66470". */
+export const telHref = (phone: string) => {
+  const digits = phone.replace(/\D/g, '');
+  return `tel:+${digits.length === 10 ? `91${digits}` : digits}`;
+};

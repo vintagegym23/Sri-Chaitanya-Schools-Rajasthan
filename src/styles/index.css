@@ -14,6 +14,7 @@
 @import 'tailwindcss/utilities.css' layer(utilities);
 @import './fonts.css';
 @import './reference.css' layer(components);
+@import './additions.css' layer(components);
 
 @source not '../../design';
 
@@ -34,6 +35,9 @@
   --color-rust: #A83A1C;
   --color-teal: #0A4047;
   --color-teal-deep: #07323A;
+  --color-teal-card: #15525A;
+  --color-slot: #CFE3E1;
+  --color-map: #D3EDE6;
   --color-coral: #FF8767;
   --color-mint: #E9F5F3;
   --color-blush: #FFF0E9;
@@ -70,6 +74,12 @@
 /* Type styles repeated across the reference. Margins are set per use. */
 @utility t-hero {
   font: 900 clamp(46px, 6.5vw, 86px) / 0.99 var(--font-display);
+  letter-spacing: -0.045em;
+  color: var(--color-ink);
+  text-wrap: balance;
+}
+@utility t-page {
+  font: 900 clamp(42px, 5.6vw, 74px) / 1 var(--font-display);
   letter-spacing: -0.045em;
   color: var(--color-ink);
   text-wrap: balance;

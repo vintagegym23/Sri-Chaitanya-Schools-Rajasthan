@@ -43,6 +43,12 @@ export interface Site {
   totalStudents: number | null;
   founded: number;
   totalBranches: number;
+  /** What happens after an offer, for step 4 of "From first call to first day". */
+  joiningSteps: string | null;
+  /** When admissions open, for the Admissions FAQ. */
+  admissionDates: string | null;
+  /** Documents beyond the form, birth and transfer certificates. */
+  extraDocuments: string | null;
   /** Branch shown first in the home picker and enquiry form. */
   defaultBranch: string;
 }

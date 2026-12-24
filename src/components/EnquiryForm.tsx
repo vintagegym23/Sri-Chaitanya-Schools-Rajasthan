@@ -49,7 +49,7 @@ export function useEnquiry(source: EnquirySource) {
 }
 
 /** Message shown after submitting. Nothing renders until then. */
-export function EnquiryStatus({ status, className = '' }: { status: Status; className?: string }) {
+export function EnquiryStatus({ status, className = 'my-0' }: { status: Status; className?: string }) {
   let text = '';
   if (status.kind === 'sent')
     text = status.branch
@@ -57,7 +57,7 @@ export function EnquiryStatus({ status, className = '' }: { status: Status; clas
       : 'Thank you. The admissions team will get in touch.';
   if (status.kind === 'error') text = 'Sorry, we could not send your enquiry. Please try again.';
   return (
-    <p className={`${className} my-0 empty:hidden`} role="status">
+    <p className={`${className} empty:hidden`} role="status">
       {text}
     </p>
   );
@@ -136,7 +136,7 @@ export function EnquiryForm({ defaultBranch = site.defaultBranch }: { defaultBra
       >
         Send enquiry
       </button>
-      <EnquiryStatus status={status} className="col-[1/-1]" />
+      <EnquiryStatus status={status} className="col-[1/-1] my-0" />
     </form>
   );
 }

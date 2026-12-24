@@ -1,12 +1,14 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
-import { branches, branchPath, news, site, testimonials, unnamedBranchNumbers, type NewsItem } from '../data';
+import { branches, news, site, testimonials, unnamedBranchNumbers, type NewsItem } from '../data';
 import { pending, SHOW_PLACEHOLDERS } from '../lib/placeholders';
 import { admissionsBadge } from '../lib/copy';
 import { Arrow } from '../components/Icons';
-import { EnquiryForm } from '../components/EnquiryForm';
 import { Faq } from '../components/Faq';
+import { BranchButtons, BranchCard } from '../components/BranchPicker';
+import { CardGrid, EnquirySection, ImageSplit, PhotoGrid, StepList } from '../components/sections';
 import { MainLayout } from '../components/MainLayout';
+import { stageCards } from '../data/content';
 
 export default function Home() {
   return (
@@ -27,7 +29,7 @@ export default function Home() {
           <Faq items={homeFaqs} />
         </div>
       </section>
-      <Contact />
+      <EnquirySection />
       <Disclosure />
     </MainLayout>
   );
@@ -96,24 +98,14 @@ function Facts() {
 
 function Practice() {
   return (
-    <section className="sec py-[84px]">
-      <div className="split shell grid grid-cols-[1.1fr_1fr] gap-x-[72px] gap-y-[44px] items-center">
-        <img
-          className="pimg w-full h-[370px] object-cover rounded-[22px_120px_22px_22px]"
-          src="/images/girls-studying.jpg"
-          alt="Two pupils in uniform reading and writing in class"
-          loading="lazy"
-        />
-        <div>
-          <h2 className="my-0 t-h2">Four decades of practice.</h2>
-          <p className="mt-[18px] mb-[16px] text-[20px]">
-            Sri Chaitanya is an education group whose academic programmes have helped students enter leading
-            engineering and medical institutions.
-          </p>
-          <p className="my-0 font-bold text-ink">{site.totalBranches} branches. One of them could be yours.</p>
-        </div>
-      </div>
-    </section>
+    <ImageSplit image="/images/girls-studying.jpg" alt="Two pupils in uniform reading and writing in class" height="h-[370px]">
+      <h2 className="my-0 t-h2">Four decades of practice.</h2>
+      <p className="mt-[18px] mb-[16px] text-[20px]">
+        Sri Chaitanya is an education group whose academic programmes have helped students enter leading engineering
+        and medical institutions.
+      </p>
+      <p className="my-0 font-bold text-ink">{site.totalBranches} branches. One of them could be yours.</p>
+    </ImageSplit>
   );
 }
 
@@ -142,12 +134,6 @@ function Worries() {
   );
 }
 
-export const stageCards = [
-  { name: 'Nursery', bg: 'bg-peach', icon: '/images/stage-nursery.svg', text: 'Learning through play. Creativity, social skills and plenty of personal attention.' },
-  { name: 'Primary', bg: 'bg-butter', icon: '/images/stage-primary.svg', text: 'Reading, writing and numbers done well, with the confidence to think for themselves.' },
-  { name: 'Middle', bg: 'bg-sage', icon: '/images/stage-middle.svg', text: 'Deeper academics, more activities, and room to find out what they enjoy.' },
-  { name: 'Senior', bg: 'bg-sky', icon: '/images/stage-senior.svg', text: 'Competitive exam preparation, career counselling and leadership.' },
-];
 
 function Stages() {
   return (
@@ -159,15 +145,7 @@ function Stages() {
             Explore academics <Arrow />
           </Link>
         </div>
-        <div className="stages grid grid-cols-[repeat(auto-fit,minmax(min(100%,250px),1fr))] gap-[16px]">
-          {stageCards.map((s) => (
-            <div key={s.name} className={`stage ${s.bg} rounded-[22px] p-[26px]`}>
-              <img className="h-[112px] w-auto mt-[4px] mx-0 mb-[34px]" src={s.icon} alt="" loading="lazy" />
-              <h3 className="mt-0 mb-[6px] t-card-27">{s.name}</h3>
-              <p className="my-0 text-[17px] text-ink-2">{s.text}</p>
-            </div>
-          ))}
-        </div>
+        <CardGrid cards={stageCards} titleSize={27} />
         <p className="mt-[22px] mb-0 text-[16px]">Classes offered differ by branch. Check yours below.</p>
       </div>
     </section>
@@ -175,10 +153,10 @@ function Stages() {
 }
 
 const tuesday = [
-  { cls: 'l1', src: '/images/classroom.jpg', alt: 'A teacher in a sari helping pupils in a classroom', title: 'Voices get heard.', text: 'Smartboards, discussions, debates and presentations.' },
-  { cls: 'l2', src: '/images/lab.jpg', alt: 'A pupil in a lab coat holding a test tube', title: 'Ideas get tested.', text: 'Experiments, projects and field trips.' },
-  { cls: 'l3', src: '/images/football.jpg', alt: 'Two boys playing football on grass', title: 'Energy gets used.', text: 'Playgrounds, games and sports meets.' },
-  { cls: 'l3', src: '/images/dance.jpg', alt: 'Two classical dancers performing on stage', title: 'Talent gets a stage.', text: 'Music, dance, drama and art.' },
+  { src: '/images/classroom.jpg', alt: 'A teacher in a sari helping pupils in a classroom', title: 'Voices get heard.', text: 'Smartboards, discussions, debates and presentations.' },
+  { src: '/images/lab.jpg', alt: 'A pupil in a lab coat holding a test tube', title: 'Ideas get tested.', text: 'Experiments, projects and field trips.' },
+  { src: '/images/football.jpg', alt: 'Two boys playing football on grass', title: 'Energy gets used.', text: 'Playgrounds, games and sports meets.' },
+  { src: '/images/dance.jpg', alt: 'Two classical dancers performing on stage', title: 'Talent gets a stage.', text: 'Music, dance, drama and art.' },
 ];
 
 function Tuesday() {
@@ -186,21 +164,7 @@ function Tuesday() {
     <section className="sec bg-mint py-[76px]">
       <div className="shell">
         <h2 className="mt-0 mb-[34px] t-h2">Picture an ordinary Tuesday here.</h2>
-        <div className="life">
-          {tuesday.map((f) => (
-            <figure key={f.src} className={`${f.cls} min-w-0 m-0 flex flex-col`}>
-              <img
-                className="flex-[1_1_0%] min-h-0 w-full h-full object-cover rounded-[22px]"
-                src={f.src}
-                alt={f.alt}
-                loading="lazy"
-              />
-              <figcaption className="pt-[12px] text-[16px]">
-                <strong className="text-ink">{f.title}</strong> {f.text}
-              </figcaption>
-            </figure>
-          ))}
-        </div>
+        <PhotoGrid photos={tuesday} />
         <p className="mt-[26px] mb-0 text-[16px]">Facilities differ by branch. Each branch page lists its own.</p>
       </div>
     </section>
@@ -210,49 +174,15 @@ function Tuesday() {
 function BranchPicker() {
   const [slug, setSlug] = useState(site.defaultBranch);
   const b = branches.find((x) => x.slug === slug) ?? branches[0];
-  const rows: [string, string | null, boolean?][] = [
-    ['Classes', b.classes],
-    ['Address', b.address],
-    ['Phone', pending(b.phone, '[To be supplied]')],
-    ['Email', pending(b.email, '[To be supplied]'), true],
-  ];
   return (
     <section id="branches" className="sec dark bg-teal py-[78px] text-on-teal">
       <div className="brw shell flex flex-wrap gap-x-[56px] gap-y-[36px] items-stretch">
-        <div
-          className="brp flex-[1_1_360px] min-w-0 rounded-[22px] p-[34px] box-border bg-white text-body flex flex-col gap-[16px]"
-          aria-live="polite"
-        >
-          <h3 className="mt-0 mb-[6px] t-card-38">{b.displayName}</h3>
-          {rows.map(
-            ([label, value, wrap]) =>
-              value && (
-                <div key={label} className={wrap ? '[overflow-wrap:anywhere]' : undefined}>
-                  <strong className="text-ink">{label}</strong>
-                  <br />
-                  {value}
-                </div>
-              ),
-          )}
-          <Link className="btn coral mt-auto" to={branchPath(b)}>
-            Open branch page <Arrow />
-          </Link>
-        </div>
+        <BranchCard branch={b} />
         <div className="brl flex-[1.5_1_480px] min-w-0 order-[-1]">
           <h2 className="my-0 t-h2 text-white">{site.totalBranches} school branches. Which one is near you?</h2>
           <p className="mt-[14px] mb-[28px] text-[19px]">Pick a branch to see its classes, address and contact details.</p>
           <div className="brg flex flex-wrap gap-[10px]">
-            {branches.map((x) => (
-              <button
-                key={x.slug}
-                type="button"
-                className={`br${x.slug === b.slug ? ' on' : ''} min-h-[52px] border-0 rounded-[12px] py-[10px] px-[20px] [font:700_17px_var(--font-text)] cursor-pointer`}
-                aria-pressed={x.slug === b.slug}
-                onClick={() => setSlug(x.slug)}
-              >
-                {x.displayName}
-              </button>
-            ))}
+            <BranchButtons selected={b.slug} onSelect={setSlug} />
             {SHOW_PLACEHOLDERS &&
               unnamedBranchNumbers.map((n) => (
                 <div
@@ -269,11 +199,11 @@ function BranchPicker() {
   );
 }
 
-const steps: [string, string | null, string?][] = [
-  ['1. You enquire', 'Tell us your child’s class and the branch you prefer.'],
-  ['2. You visit', 'Tour the school, meet the team and ask anything.'],
-  ['3. You apply', 'Depending on the class, this may include a test, an interview and past records.'],
-  ['4. Your child joins', null, '[Joining steps and dates to be supplied]'],
+const steps = [
+  { title: '1. You enquire', text: 'Tell us your child’s class and the branch you prefer.' },
+  { title: '2. You visit', text: 'Tour the school, meet the team and ask anything.' },
+  { title: '3. You apply', text: 'Depending on the class, this may include a test, an interview and past records.' },
+  { title: '4. Your child joins', text: pending(site.joiningSteps, '[Joining steps and dates to be supplied]') },
 ];
 
 function Admissions() {
@@ -300,17 +230,7 @@ function Admissions() {
           </div>
         </div>
         <h2 className="mt-0 mb-[52px] t-h2">From first call to first day.</h2>
-        <ol className="steps list-none m-0 p-0 grid grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-x-0 gap-y-[40px]">
-          {steps.map(([title, text, placeholder]) => {
-            const body = text ?? pending(null, placeholder ?? '');
-            return (
-              <li key={title}>
-                <h3 className="mt-0 mb-[6px] t-card-25">{title}</h3>
-                {body && <p className="my-0 pr-[28px]">{body}</p>}
-              </li>
-            );
-          })}
-        </ol>
+        <StepList steps={steps} />
       </div>
     </section>
   );
@@ -409,24 +329,6 @@ const homeFaqs = [
   { q: 'Is there school transport?', a: 'Transport differs by branch. Ask your branch about routes near you.' },
   { q: 'How can parents stay involved?', a: 'Through parent-teacher meetings, workshops and school events.' },
 ];
-
-function Contact() {
-  return (
-    <section id="contact" className="sec bg-coral py-[72px] text-ink">
-      <div className="shell flex flex-wrap gap-x-[64px] gap-y-[36px] items-center">
-        <div className="ct flex-[1_1_400px] min-w-0">
-          <h2 className="mt-0 mb-[20px] t-shout">Come and see it for yourself.</h2>
-          <p className="my-0 max-w-[430px] text-[20px]">
-            Send your details and the admissions team at your chosen branch will get in touch.
-          </p>
-        </div>
-        <div className="cf flex-[1.1_1_460px] min-w-0">
-          <EnquiryForm />
-        </div>
-      </div>
-    </section>
-  );
-}
 
 function Disclosure() {
   return (

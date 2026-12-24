@@ -7,6 +7,11 @@ import { Arrow, Chevron } from './Icons';
 
 type PanelKey = 'branches' | 'about' | 'academics';
 
+export interface NavLink {
+  label: string;
+  href: string;
+}
+
 interface HeaderProps {
   /** Name under the logo: the region on main pages, the branch on branch pages. */
   label: string;
@@ -14,10 +19,14 @@ interface HeaderProps {
   homeHref: string;
   /** Where "Enquire now" goes. */
   enquireHref: string;
+  /** Branch pages: the branch's dark theme colour for the label and buttons. */
+  accent?: string;
+  /** Branch pages: in-page links that replace the main menu. */
+  localLinks?: NavLink[];
 }
 
 /** Sticky site header with the main menu, desktop panels and phone menu. */
-export function Header({ label, homeHref, enquireHref }: HeaderProps) {
+export function Header({ label, homeHref, enquireHref, accent, localLinks }: HeaderProps) {
   const [panel, setPanel] = useState<PanelKey | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -56,22 +65,35 @@ export function Header({ label, homeHref, enquireHref }: HeaderProps) {
       <div className="page relative">
         <div className="shell py-[12px]">
           <div className="flex items-center justify-between gap-[18px] min-h-[56px]">
-            <HomeLink href={homeHref} label={label} />
+            <HomeLink href={homeHref} label={label} accent={accent} />
             <nav className="navl top flex items-center gap-[clamp(12px,1.35vw,22px)]" aria-label="Main">
+              {/* Client request (2026-12-24): a Home link to the main home page on every page. */}
+              <Link to="/">Home</Link>
               <NavButton label="Our Branches" open={panel === 'branches'} onClick={() => toggle('branches')} />
-              <NavButton label="About Us" open={panel === 'about'} onClick={() => toggle('about')} />
-              <NavButton label="Academics" open={panel === 'academics'} onClick={() => toggle('academics')} />
-              {mainLinks.map((l) => (
-                <Link key={l.href} to={l.href}>
-                  {l.label}
-                </Link>
-              ))}
+              {localLinks ? (
+                localLinks.map((l) => (
+                  <a key={l.href} href={l.href}>
+                    {l.label}
+                  </a>
+                ))
+              ) : (
+                <>
+                  <NavButton label="About Us" open={panel === 'about'} onClick={() => toggle('about')} />
+                  <NavButton label="Academics" open={panel === 'academics'} onClick={() => toggle('academics')} />
+                  {mainLinks.map((l) => (
+                    <Link key={l.href} to={l.href}>
+                      {l.label}
+                    </Link>
+                  ))}
+                </>
+              )}
             </nav>
-            <a className="btn teal hcta bg-teal" href={enquireHref}>
+            <a className="btn teal hcta bg-teal" href={enquireHref} style={accent ? { backgroundColor: accent } : undefined}>
               Enquire now
             </a>
             <button
               className="btn teal menub px-[18px] bg-teal"
+              style={accent ? { backgroundColor: accent } : undefined}
               type="button"
               aria-expanded={mobileOpen}
               onClick={() => {
@@ -82,7 +104,7 @@ export function Header({ label, homeHref, enquireHref }: HeaderProps) {
               Menu
             </button>
           </div>
-          {mobileOpen && <MobileMenu />}
+          {mobileOpen && <MobileMenu localLinks={localLinks} />}
         </div>
         {panel === 'branches' && <BranchesPanel />}
         {panel === 'about' && <InfoPanel panel={aboutPanel} />}
@@ -92,11 +114,14 @@ export function Header({ label, homeHref, enquireHref }: HeaderProps) {
   );
 }
 
-function HomeLink({ href, label }: { href: string; label: string }) {
+function HomeLink({ href, label, accent }: { href: string; label: string; accent?: string }) {
   const content = (
     <>
       <img className="logo w-[226px] h-auto" src="/images/logo-on-light.png" alt="" width={1069} height={123} />
-      <span className="block mt-[2px] pl-[34px] [font:800_14px/1.2_var(--font-display)] tracking-[0.02em] text-rust">
+      <span
+        className="block mt-[2px] pl-[34px] [font:800_14px/1.2_var(--font-display)] tracking-[0.02em] text-rust"
+        style={accent ? { color: accent } : undefined}
+      >
         {label}
       </span>
     </>
@@ -149,6 +174,7 @@ function BranchesPanel() {
           </Link>
         ))}
         {SHOW_PLACEHOLDERS && !q && unnamedBranchNumbers.map((n) => <span key={n}>[Branch {n} name]</span>)}
+        {q && shown.length === 0 && <span>No branch matches that name.</span>}
       </div>
     </div>
   );
@@ -190,8 +216,9 @@ function InfoPanel({ panel }: { panel: MenuPanel }) {
   );
 }
 
-function MobileMenu() {
+function MobileMenu({ localLinks }: { localLinks?: NavLink[] }) {
   const unnamed = unnamedBranchNumbers.length;
+  const rule = '[border-top:1px_solid_var(--color-rule)] pt-[6px]';
   return (
     <nav className="mob pt-[10px] pb-[8px]" aria-label="Mobile">
       <MobileGroup title="Our Branches">
@@ -202,23 +229,36 @@ function MobileMenu() {
         ))}
         {SHOW_PLACEHOLDERS && unnamed > 0 && <span>{unnamed} more: [names to be supplied]</span>}
       </MobileGroup>
-      {[aboutPanel, academicsPanel].map((p) => (
-        <MobileGroup key={p.label} title={p.label}>
-          {p.items.map((it) => (
-            <Link key={it.label} to={it.href}>
-              {it.label}
-            </Link>
+      {localLinks ? (
+        <div className={rule}>
+          {localLinks.map((l) => (
+            <a key={l.href} href={l.href}>
+              {l.label}
+            </a>
           ))}
-        </MobileGroup>
-      ))}
-      <div className="[border-top:1px_solid_var(--color-rule)] pt-[6px]">
-        <Link to="/">Home</Link>
-        {mainLinks.map((l) => (
-          <Link key={l.href} to={l.href}>
-            {l.label}
-          </Link>
-        ))}
-      </div>
+          <Link to="/">Main Rajasthan site</Link>
+        </div>
+      ) : (
+        <>
+          {[aboutPanel, academicsPanel].map((p) => (
+            <MobileGroup key={p.label} title={p.label}>
+              {p.items.map((it) => (
+                <Link key={it.label} to={it.href}>
+                  {it.label}
+                </Link>
+              ))}
+            </MobileGroup>
+          ))}
+          <div className={rule}>
+            <Link to="/">Home</Link>
+            {mainLinks.map((l) => (
+              <Link key={l.href} to={l.href}>
+                {l.label}
+              </Link>
+            ))}
+          </div>
+        </>
+      )}
     </nav>
   );
 }

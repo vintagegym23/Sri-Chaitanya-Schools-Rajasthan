@@ -22,5 +22,8 @@
   "totalStudents": null,
   "founded": 1986,
   "totalBranches": 14,
-  "defaultBranch": "udaipur"
+  "defaultBranch": "udaipur",
+  "joiningSteps": null,
+  "admissionDates": null,
+  "extraDocuments": null
 }

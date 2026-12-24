@@ -11,13 +11,16 @@ interface FooterProps {
   email: string | null;
   /** Placeholder for a missing email, in development. */
   emailPlaceholder: string;
+  /** Placeholder when there is no phone number, in development. */
+  phonePlaceholder?: string;
 }
 
 /** Keeps each phone number on one line, as in the reference. */
 const nb = (phone: string) => phone.replace(/ /g, '\u00a0');
 
-export function Footer({ label, address, phones, email, emailPlaceholder }: FooterProps) {
+export function Footer({ label, address, phones, email, emailPlaceholder, phonePlaceholder }: FooterProps) {
   const mail = pending(email, emailPlaceholder);
+  const phoneText = phones.length > 0 ? phones.map(nb).join(' / ') : phonePlaceholder ? pending(null, phonePlaceholder) : null;
   const socials = Object.entries(site.social).filter(([, url]) => url);
   return (
     <footer className="dark bg-teal-deep text-foot-text pt-[56px] px-[20px] pb-[26px] font-text text-[16px] leading-[1.55]">
@@ -42,10 +45,10 @@ export function Footer({ label, address, phones, email, emailPlaceholder }: Foot
         </nav>
         <div className="fd flex-[0_1_290px]">
           <p className="my-[12px]">{address}</p>
-          {(phones.length > 0 || mail) && (
+          {(phoneText || mail) && (
             <p className="mt-0 mb-[12px] [overflow-wrap:anywhere]">
-              {phones.length > 0 && phones.map(nb).join(' / ')}
-              {phones.length > 0 && mail && <br />}
+              {phoneText}
+              {phoneText && mail && <br />}
               {mail}
             </p>
           )}

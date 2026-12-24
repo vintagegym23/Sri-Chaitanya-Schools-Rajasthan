@@ -30,6 +30,17 @@ const widths: [number, string][] = [
   [390, 'phone'],
 ];
 const out = join(root, 'screenshots-out', prodOnly ? `${name}-prod` : name);
+const slug = name.startsWith('branch-') ? name.slice('branch-'.length) : null;
+
+/**
+ * Approved changes to the reference, applied before comparing:
+ * News & Events left out of the navbar, and the branch News link and section
+ * removed (client decision, 2026-12-24).
+ */
+const refCss = `.navl.top a[href="news.html"], .mob a[href="news.html"],
+  .navl.top a[href="#news"], .mob a[href="#news"], .bp #news { display: none !important; }`;
+/** Ours: hide the live Google map so the drawn map underneath is compared. */
+const oursCss = `.mapframe, .map > iframe { visibility: hidden !important; }`;
 
 async function settle(page: Page) {
   await page.evaluate(() => document.fonts.ready);
@@ -44,9 +55,14 @@ async function settle(page: Page) {
   await page.waitForTimeout(150);
 }
 
-async function shoot(browser: Browser, url: string, width: number, file: string) {
+async function shoot(browser: Browser, url: string, width: number, file: string, css: string) {
   const page = await browser.newPage({ viewport: { width, height: 900 } });
+  // Keep the branch admissions popup closed for page screenshots.
+  if (slug) await page.addInitScript((s) => sessionStorage.setItem(`admissions-popup:${s}`, '1'), slug);
+  // The live map is hidden in comparisons; block it so the page can settle.
+  await page.route(/maps\.google\.com|google\.com\/maps|maps\.googleapis\.com|maps\.gstatic\.com/, (r) => r.abort());
   await page.goto(url, { waitUntil: 'networkidle' });
+  await page.addStyleTag({ content: css });
   await settle(page);
   await page.screenshot({ path: file, fullPage: true });
   const size = await page.evaluate(() => ({
@@ -150,11 +166,11 @@ const refHtml = join(root, 'design/html', `${name}.html`);
 try {
   for (const [w, label] of widths) {
     const ours = join(out, `${w}-ours.png`);
-    const s = await shoot(browser, base + route, w, ours);
+    const s = await shoot(browser, base + route, w, ours, oursCss);
     let line = `${w}px  ours ${s.w}x${s.h}`;
     if (!prodOnly && existsSync(refHtml)) {
       const ref = join(out, `${w}-ref.png`);
-      const r = await shoot(browser, pathToFileURL(refHtml).href, w, ref);
+      const r = await shoot(browser, pathToFileURL(refHtml).href, w, ref, refCss);
       const d = await diff(browser, ref, ours, join(out, `${w}-diff.png`));
       line += `  ref ${r.w}x${r.h}  differing pixels ${(d.share * 100).toFixed(2)}%`;
       if (d.bands.length) line += `\n        rows: ${d.bands.map(([a, b]) => `${a}-${b}`).join(' ')}`;
@@ -164,6 +180,9 @@ try {
     console.log(line);
   }
   const page = await browser.newPage({ viewport: { width: 320, height: 800 } });
+  if (slug) await page.addInitScript((s) => sessionStorage.setItem(`admissions-popup:${s}`, '1'), slug);
+  // The live map is hidden in comparisons; block it so the page can settle.
+  await page.route(/maps\.google\.com|google\.com\/maps|maps\.googleapis\.com|maps\.gstatic\.com/, (r) => r.abort());
   await page.goto(base + route, { waitUntil: 'networkidle' });
   await settle(page);
   const sw = await page.evaluate(() => document.documentElement.scrollWidth);
