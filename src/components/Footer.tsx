@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 import { site } from '../data';
 import { pending, SHOW_PLACEHOLDERS } from '../lib/placeholders';
+import { numberByRow, useReveal } from '../lib/useReveal';
 
 interface FooterProps {
   /** Name under the logo: the region on main pages, the branch on branch pages. */
@@ -13,17 +14,26 @@ interface FooterProps {
   emailPlaceholder: string;
   /** Placeholder when there is no phone number, in development. */
   phonePlaceholder?: string;
+  /** Home page: animate the footer in when it scrolls into view. */
+  animate?: boolean;
 }
+
+/** The footer's lines, in the order they reveal (logo excluded: it pops). */
+const FOOTER_LINES = '.ftg > * > :not(img), footer > p';
 
 /** Keeps each phone number on one line, as in the reference. */
 const nb = (phone: string) => phone.replace(/ /g, '\u00a0');
 
-export function Footer({ label, address, phones, email, emailPlaceholder, phonePlaceholder }: FooterProps) {
+export function Footer({ label, address, phones, email, emailPlaceholder, phonePlaceholder, animate = false }: FooterProps) {
+  const ref = useReveal<HTMLElement>((footer) => numberByRow(footer.querySelectorAll<HTMLElement>(FOOTER_LINES)));
   const mail = pending(email, emailPlaceholder);
   const phoneText = phones.length > 0 ? phones.map(nb).join(' / ') : phonePlaceholder ? pending(null, phonePlaceholder) : null;
   const socials = Object.entries(site.social).filter(([, url]) => url);
   return (
-    <footer className="dark bg-teal-deep text-foot-text pt-[56px] px-[20px] pb-[26px] font-text text-[16px] leading-[1.55]">
+    <footer
+      ref={animate ? ref : undefined}
+      className={`${animate ? 'ft-anim ' : ''}dark bg-teal-deep text-foot-text pt-[56px] px-[20px] pb-[26px] font-text text-[16px] leading-[1.55]`}
+    >
       <div className="ftg max-w-[1200px] mx-auto flex flex-wrap gap-x-[72px] gap-y-[36px]">
         <div className="fa flex-[1_1_280px]">
           <img className="w-[262px] h-auto" src="/images/logo-on-dark.png" alt="Sri Chaitanya Schools" width={1069} height={123} />

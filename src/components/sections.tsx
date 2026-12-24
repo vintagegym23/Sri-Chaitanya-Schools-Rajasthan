@@ -5,6 +5,7 @@
  */
 import type { ReactNode } from 'react';
 import { EnquiryForm } from './EnquiryForm';
+import { numberByRow, useReveal } from '../lib/useReveal';
 
 /** Card backgrounds, in the order the design uses them. */
 export const cardColours = ['bg-peach', 'bg-butter', 'bg-sage', 'bg-sky'];
@@ -49,6 +50,7 @@ export function ImageSplit({
   height,
   radius = 'rounded-[22px_120px_22px_22px]',
   imageLast = false,
+  animate,
   children,
 }: {
   id?: string;
@@ -60,11 +62,14 @@ export function ImageSplit({
   radius?: string;
   /** Text first, photo second (and the wider column goes to the photo). */
   imageLast?: boolean;
+  /** Class naming a scroll-triggered animation in additions.css, e.g. "pr-anim". */
+  animate?: string;
   children: ReactNode;
 }) {
+  const ref = useReveal<HTMLElement>();
   const img = <img className={`pimg w-full ${height} object-cover ${radius}`} src={image} alt={alt} loading="lazy" />;
   return (
-    <section id={id} className={`sec ${bg} py-[84px]`}>
+    <section id={id} ref={animate ? ref : undefined} className={`sec ${bg} py-[84px] ${animate ?? ''}`}>
       <div
         className={`split shell grid ${imageLast ? 'grid-cols-[1fr_1.1fr]' : 'grid-cols-[1.1fr_1fr]'} gap-x-[72px] gap-y-[44px] items-center`}
       >
@@ -158,9 +163,16 @@ export function StepList({ steps }: { steps: { title: string; text: string | nul
 }
 
 /** Coral "Come and see it for yourself." section with the full enquiry form. */
-export function EnquirySection() {
+export function EnquirySection({ animate = false }: { animate?: boolean }) {
+  const ref = useReveal<HTMLElement>((section) =>
+    numberByRow(section.querySelectorAll<HTMLElement>('form > :not([aria-hidden])')),
+  );
   return (
-    <section id="contact" className="sec bg-coral py-[72px] text-ink">
+    <section
+      id="contact"
+      ref={animate ? ref : undefined}
+      className={`sec bg-coral py-[72px] text-ink${animate ? ' eq-anim' : ''}`}
+    >
       <div className="shell flex flex-wrap gap-x-[64px] gap-y-[36px] items-center">
         <div className="ct flex-[1_1_400px] min-w-0">
           <h2 className="mt-0 mb-[20px] t-shout">Come and see it for yourself.</h2>
