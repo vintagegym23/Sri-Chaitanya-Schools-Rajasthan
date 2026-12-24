@@ -1,0 +1,274 @@
+[
+  {
+    "slug": "jhotwara",
+    "name": "Jhotwara",
+    "city": "Jaipur",
+    "displayName": "Jhotwara, Jaipur",
+    "classes": "Nursery to IX, and XI",
+    "hasSenior": true,
+    "address": "Jhotwara, near Sarna Dungar, Rajasthan 302012",
+    "phone": null,
+    "email": "chandrabhan.singh@srichaitanyaschool.net",
+    "timings": null,
+    "studentCount": null,
+    "principal": {
+      "name": null,
+      "photo": null,
+      "message": null
+    },
+    "about": null,
+    "transport": null,
+    "facilitiesConfirmed": false,
+    "theme": {
+      "dark": "#5A1F33",
+      "bright": "#FFB35C",
+      "tint": "#FFF3E8"
+    },
+    "heroPhoto": "/images/pupils-waving.jpg",
+    "affiliationNo": null,
+    "schoolCode": null,
+    "map": {
+      "url": null,
+      "lat": null,
+      "lng": null
+    }
+  },
+  {
+    "slug": "ajmer-road",
+    "name": "Ajmer Road",
+    "city": "Jaipur",
+    "displayName": "Ajmer Road, Jaipur",
+    "classes": "Nursery to IX, and XI",
+    "hasSenior": true,
+    "address": "Yojna Vishnu Vihar, Jagdish Puri, 200 Ft Bypass, Ajmer Road, Jaipur, Rajasthan",
+    "phone": null,
+    "email": "akash.rathore@srichaitanyaschool.net",
+    "timings": null,
+    "studentCount": null,
+    "principal": {
+      "name": null,
+      "photo": null,
+      "message": null
+    },
+    "about": null,
+    "transport": null,
+    "facilitiesConfirmed": false,
+    "theme": {
+      "dark": "#232A5C",
+      "bright": "#FFC94D",
+      "tint": "#EFF1FB"
+    },
+    "heroPhoto": "/images/girls-listening.jpg",
+    "affiliationNo": null,
+    "schoolCode": null,
+    "map": {
+      "url": null,
+      "lat": null,
+      "lng": null
+    }
+  },
+  {
+    "slug": "pratap-nagar",
+    "name": "Pratap Nagar",
+    "city": "Jaipur",
+    "displayName": "Pratap Nagar, Jaipur",
+    "classes": "Nursery to VIII",
+    "hasSenior": false,
+    "address": "Sector 18, Pratap Nagar, Jaipur, Rajasthan 302033",
+    "phone": null,
+    "email": "deepak.kumar@srichaitanyaschool.net",
+    "timings": null,
+    "studentCount": null,
+    "principal": {
+      "name": null,
+      "photo": null,
+      "message": null
+    },
+    "about": null,
+    "transport": null,
+    "facilitiesConfirmed": false,
+    "theme": {
+      "dark": "#1E4B38",
+      "bright": "#F4C95D",
+      "tint": "#EDF6F0"
+    },
+    "heroPhoto": "/images/boys-studying.jpg",
+    "affiliationNo": null,
+    "schoolCode": null,
+    "map": {
+      "url": null,
+      "lat": null,
+      "lng": null
+    }
+  },
+  {
+    "slug": "udaipur",
+    "name": "Udaipur",
+    "city": "Udaipur",
+    "displayName": "Udaipur",
+    "classes": "Nursery to VIII",
+    "hasSenior": false,
+    "address": "Khasra No. 1203, near Videhi Apartment, New Navaratan Complex, Manasarovar, Udaipur, Rajasthan",
+    "phone": "+91 75208 66470",
+    "email": "chandrabhan.singh@srichaitanyaschool.net",
+    "timings": null,
+    "studentCount": null,
+    "principal": {
+      "name": null,
+      "photo": null,
+      "message": null
+    },
+    "about": null,
+    "transport": null,
+    "facilitiesConfirmed": false,
+    "theme": {
+      "dark": "#0F4068",
+      "bright": "#7CD0E8",
+      "tint": "#E8F4FA"
+    },
+    "heroPhoto": "/images/yoga.jpg",
+    "affiliationNo": null,
+    "schoolCode": null,
+    "map": {
+      "url": null,
+      "lat": null,
+      "lng": null
+    }
+  },
+  {
+    "slug": "jodhpur",
+    "name": "Jodhpur",
+    "city": "Jodhpur",
+    "displayName": "Jodhpur",
+    "classes": "Nursery to VIII",
+    "hasSenior": false,
+    "address": "Old Sardarsamand Road, near Judicial Academy, Jhalamand, Jodhpur, Rajasthan 342013",
+    "phone": null,
+    "email": "chandrabhansingh@srichaitanyaschool.net",
+    "timings": null,
+    "studentCount": null,
+    "principal": {
+      "name": null,
+      "photo": null,
+      "message": null
+    },
+    "about": null,
+    "transport": null,
+    "facilitiesConfirmed": false,
+    "theme": {
+      "dark": "#1D3B8B",
+      "bright": "#FFA46B",
+      "tint": "#EBF0FC"
+    },
+    "heroPhoto": "/images/girls-studying.jpg",
+    "affiliationNo": null,
+    "schoolCode": null,
+    "map": {
+      "url": null,
+      "lat": null,
+      "lng": null
+    }
+  },
+  {
+    "slug": "bharatpur",
+    "name": "Bharatpur",
+    "city": "Bharatpur",
+    "displayName": "Bharatpur",
+    "classes": "Nursery to VIII",
+    "hasSenior": false,
+    "address": "CGL World School, in front of Govt. Medical College, NH-21, Bharatpur, Rajasthan",
+    "phone": null,
+    "email": "chandrabhan.singh@srichaitanyaschool.net",
+    "timings": null,
+    "studentCount": null,
+    "principal": {
+      "name": null,
+      "photo": null,
+      "message": null
+    },
+    "about": null,
+    "transport": null,
+    "facilitiesConfirmed": false,
+    "theme": {
+      "dark": "#3B4A1C",
+      "bright": "#E6C34A",
+      "tint": "#F4F6E8"
+    },
+    "heroPhoto": "/images/classroom.jpg",
+    "affiliationNo": null,
+    "schoolCode": null,
+    "map": {
+      "url": null,
+      "lat": null,
+      "lng": null
+    }
+  },
+  {
+    "slug": "chittorgarh",
+    "name": "Chittorgarh",
+    "city": "Chittorgarh",
+    "displayName": "Chittorgarh",
+    "classes": "Nursery to VIII",
+    "hasSenior": false,
+    "address": "Near Vision Group of College, Bojunda, Chittorgarh, Rajasthan",
+    "phone": null,
+    "email": "chandrabhan.singh@srichaitanyaschool.net",
+    "timings": null,
+    "studentCount": null,
+    "principal": {
+      "name": null,
+      "photo": null,
+      "message": null
+    },
+    "about": null,
+    "transport": null,
+    "facilitiesConfirmed": false,
+    "theme": {
+      "dark": "#6B2A1D",
+      "bright": "#FFB48A",
+      "tint": "#FCF0EA"
+    },
+    "heroPhoto": "/images/folk-dancers.jpg",
+    "affiliationNo": null,
+    "schoolCode": null,
+    "map": {
+      "url": null,
+      "lat": null,
+      "lng": null
+    }
+  },
+  {
+    "slug": "gangapur-city",
+    "name": "Gangapur City",
+    "city": "Gangapur City",
+    "displayName": "Gangapur City",
+    "classes": "Nursery to VIII",
+    "hasSenior": false,
+    "address": "Shree Keshav Parth Bihar, near Bypass, Jaipur Road, Gangapur City, Rajasthan 322201",
+    "phone": null,
+    "email": "chandrabhansingh@srichaitanyaschool.net",
+    "timings": null,
+    "studentCount": null,
+    "principal": {
+      "name": null,
+      "photo": null,
+      "message": null
+    },
+    "about": null,
+    "transport": null,
+    "facilitiesConfirmed": false,
+    "theme": {
+      "dark": "#0A4047",
+      "bright": "#FF8767",
+      "tint": "#E9F5F3"
+    },
+    "heroPhoto": "/images/football.jpg",
+    "affiliationNo": null,
+    "schoolCode": null,
+    "map": {
+      "url": null,
+      "lat": null,
+      "lng": null
+    }
+  }
+]

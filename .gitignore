@@ -1,0 +1,14 @@
+node_modules/
+dist/
+dist-ssr/
+build/
+.env
+.env.*
+!.env.example
+*.local
+.vite/
+test-results/
+playwright-report/
+screenshots-out/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,25 @@
+{
+  "name": "Sri Chaitanya Schools",
+  "region": "Rajasthan",
+  "office": {
+    "name": "Sri Chaitanya Techno School",
+    "address": "Survey No. GH-2, Indraprashta, Kamala Nehru Nagar, Keshupura, Ajmer Road, Jaipur, Rajasthan",
+    "phones": [
+      "90009 11965",
+      "89787 76362",
+      "79959 11444"
+    ],
+    "email": null,
+    "hours": null
+  },
+  "admissionSession": null,
+  "social": {
+    "facebook": null,
+    "instagram": null,
+    "youtube": null,
+    "twitter": null
+  },
+  "totalStudents": null,
+  "founded": 1986,
+  "totalBranches": 14
+}

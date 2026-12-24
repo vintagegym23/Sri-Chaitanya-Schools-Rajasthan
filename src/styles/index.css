@@ -1,0 +1,106 @@
+/*
+  Cascade order mirrors the reference:
+  - No Tailwind preflight: the design relies on browser default margins,
+    borders and images, so the reset is left out on purpose.
+  - components = design/html/styles.css (class rules + all breakpoints).
+  - utilities  = what were inline styles in the reference. They beat the
+    stylesheet's normal rules, and lose to its !important breakpoint rules,
+    exactly as inline styles did.
+  Breakpoints (all from styles.css): max 1250, 1040, 1000, 700, 600, 350;
+  min 601 + max 1250; min 1251.
+*/
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+@import './fonts.css';
+@import './reference.css' layer(components);
+
+@source not '../../design';
+
+@custom-variant bp-1250 (@media (max-width: 1250px));
+@custom-variant bp-1040 (@media (max-width: 1040px));
+@custom-variant bp-1000 (@media (max-width: 1000px));
+@custom-variant bp-700 (@media (max-width: 700px));
+@custom-variant bp-600 (@media (max-width: 600px));
+@custom-variant bp-350 (@media (max-width: 350px));
+
+@theme {
+  --font-display: 'Red Hat Display', Arial, sans-serif;
+  --font-text: 'Red Hat Text', Arial, sans-serif;
+
+  --color-ink: #0B3238;
+  --color-ink-2: #2C474B;
+  --color-body: #41595D;
+  --color-rust: #A83A1C;
+  --color-teal: #0A4047;
+  --color-teal-deep: #07323A;
+  --color-coral: #FF8767;
+  --color-mint: #E9F5F3;
+  --color-blush: #FFF0E9;
+  --color-blush-line: #EFC9BB;
+  --color-salmon: #FFD5C7;
+  --color-peach: #FFE1D6;
+  --color-butter: #FFEBC4;
+  --color-sage: #D3EDE6;
+  --color-sky: #D5E8F3;
+  --color-rule: #C9DEDC;
+  --color-dash: #6FA3A5;
+  --color-on-teal: #CFE5E3;
+  --color-foot-text: #C4DCDB;
+  --color-foot-rule: #2B5A62;
+}
+
+/* Page frame: the reference #top wrapper. */
+@utility page {
+  font-family: var(--font-text);
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--color-body);
+  background: #fff;
+}
+
+/* 1240 px content column with 20 px gutters. */
+@utility shell {
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: 20px;
+  box-sizing: border-box;
+}
+
+/* Type styles repeated across the reference. Margins are set per use. */
+@utility t-hero {
+  font: 900 clamp(46px, 6.5vw, 86px) / 0.99 var(--font-display);
+  letter-spacing: -0.045em;
+  color: var(--color-ink);
+  text-wrap: balance;
+}
+@utility t-h2 {
+  font: 800 clamp(34px, 4.3vw, 56px) / 1.06 var(--font-display);
+  letter-spacing: -0.03em;
+  color: var(--color-ink);
+  text-wrap: balance;
+}
+@utility t-shout {
+  font: 900 clamp(44px, 5.6vw, 76px) / 1 var(--font-display);
+  letter-spacing: -0.045em;
+  color: var(--color-ink);
+  text-wrap: balance;
+}
+@utility t-stat {
+  font: 900 clamp(34px, 4vw, 52px) / 1 var(--font-display);
+  letter-spacing: -0.03em;
+  color: var(--color-ink);
+}
+@utility t-quote {
+  font: 800 clamp(26px, 3vw, 40px) / 1.2 var(--font-display);
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+  text-wrap: balance;
+}
+/* Card heading; set the size with t-card-<px>. */
+@utility t-card-* {
+  font: 800 --value([length]) / 1.25 var(--font-display);
+  font: 800 calc(--value(integer) * 1px) / 1.25 var(--font-display);
+  letter-spacing: -0.015em;
+  color: var(--color-ink);
+}

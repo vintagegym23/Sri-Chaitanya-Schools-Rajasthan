@@ -1,0 +1,5 @@
+[
+  { "kind": "event", "headline": null, "date": null, "branch": null, "summary": null, "image": "/images/folk-dancers.jpg", "imageAlt": "Rajasthani folk dancers performing outdoors" },
+  { "kind": "achievement", "headline": null, "date": null, "branch": null, "summary": null, "image": "/images/trophy.jpg", "imageAlt": "A gold trophy" },
+  { "kind": "notice", "headline": null, "date": null, "branch": null, "summary": null, "image": "/images/pupil-smiling.jpg", "imageAlt": "A smiling pupil in class" }
+]

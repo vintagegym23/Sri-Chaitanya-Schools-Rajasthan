@@ -1,0 +1,33 @@
+{
+  "name": "sri-chaitanya-rajasthan",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsx scripts/build.ts",
+    "build:placeholders": "tsx scripts/build.ts --placeholders",
+    "preview": "tsx scripts/serve.ts",
+    "typecheck": "tsc",
+    "shots": "tsx scripts/shots.ts"
+  },
+  "type": "module",
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^7.18.8"
+  },
+  "devDependencies": {
+    "@fontsource-variable/red-hat-display": "^5.3.1",
+    "@fontsource-variable/red-hat-text": "^5.3.1",
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  },
+  "private": true
+}
