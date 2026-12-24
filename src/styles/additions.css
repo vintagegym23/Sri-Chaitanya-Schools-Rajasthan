@@ -7,3 +7,328 @@
    at the size the drawn map had (full section; 260 px strip on phones). */
 .bmap > .mapframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 @media (max-width: 700px) { .bmap > .mapframe { height: 260px; } }
+
+/* Home page opening animation (client request, 2026-12-24): the logo fades
+   in, then the menu links fade in one by one from left to right, then
+   "Enquire now" pops in. Pure CSS, so it plays on the prerendered HTML. */
+@keyframes intro-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes intro-slide { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: none; } }
+@keyframes intro-pop {
+  0% { opacity: 0; transform: scale(0.6); }
+  60% { opacity: 1; transform: scale(1.08); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hd.intro .shell > div > a:first-child { animation: intro-fade 0.6s ease-out both; }
+  .hd.intro .navl.top > * { animation: intro-slide 0.45s ease-out both; animation-delay: calc(0.5s + var(--i, 0) * 0.1s); }
+  .hd.intro .navl.top > :nth-child(1) { --i: 0; }
+  .hd.intro .navl.top > :nth-child(2) { --i: 1; }
+  .hd.intro .navl.top > :nth-child(3) { --i: 2; }
+  .hd.intro .navl.top > :nth-child(4) { --i: 3; }
+  .hd.intro .navl.top > :nth-child(5) { --i: 4; }
+  .hd.intro .navl.top > :nth-child(6) { --i: 5; }
+  .hd.intro .navl.top > :nth-child(7) { --i: 6; }
+  .hd.intro .navl.top > :nth-child(8) { --i: 7; }
+  .hd.intro .hcta { animation: intro-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both 1.3s; }
+}
+/* At 1250 px and below the links are hidden behind "Menu", so the buttons
+   pop in straight after the logo. */
+@media (prefers-reduced-motion: no-preference) and (max-width: 1250px) {
+  .hd.intro .hcta, .hd.intro .menub { animation: intro-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both 0.5s; }
+}
+
+/* Home hero opening animation (client request, 2026-12-24), timed from page load:
+   0.4 s  heading types out letter by letter; stats bar fades in;
+   0.6 s  photo rises out of the stats bar;
+   0.8 s  stats count up (Home.tsx, CountUp);
+   2.4 s  eyebrow, then supporting text, fade in;
+   3.0 s  the two buttons pop in. */
+@keyframes tw-show { to { opacity: 1; } }
+@keyframes tw-caret { 0%, 100% { opacity: 1; } }
+@keyframes tw-blink { 0% { opacity: 1; } 50% { opacity: 0; } }
+@keyframes hi-rise { from { transform: translateY(100%); } to { transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .tw { --tw-start: 0.4s; --tw-step: 50ms; }
+  .tw-c {
+    position: relative; opacity: 0;
+    animation: tw-show 1ms linear both;
+    animation-delay: calc(var(--tw-start) + var(--c) * var(--tw-step));
+  }
+  /* The caret shows on each letter only while that letter is the newest,
+     then blinks a few times after the last one. */
+  .tw-c::after {
+    content: ''; position: absolute; left: 100%; top: 0.12em; bottom: 0.12em;
+    width: 0.06em; margin-left: 0.04em; background: currentColor; opacity: 0;
+    animation: tw-caret var(--tw-step) step-end;
+    animation-delay: calc(var(--tw-start) + var(--c) * var(--tw-step));
+  }
+  .tw-c:last-child::after {
+    animation: tw-blink 0.9s step-end 3;
+    animation-delay: calc(var(--tw-start) + var(--c) * var(--tw-step));
+  }
+
+  .hi-stats { animation: intro-fade 0.8s ease-out both 0.4s; }
+  .hi-photo { overflow: hidden; }
+  .hi-photo > img { animation: hi-rise 1.1s cubic-bezier(0.22, 1, 0.36, 1) both 0.6s; }
+  .hi-badge { animation: intro-fade 0.6s ease-out both 2.4s; }
+  .hi-text { animation: intro-fade 0.6s ease-out both 2.6s; }
+  .hi-cta { animation: intro-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both 3s; }
+  .hi-cta + .hi-cta { animation-delay: 3.12s; }
+}
+
+/* Home "Four decades of practice" (client request, 2026-12-24), played when
+   the section scrolls into view (useReveal adds .armed, then .in):
+   the photo grows from its bottom-left corner to its top-right corner, the
+   heading jumps out of the photo's top-right corner, then the text fades in. */
+@keyframes pr-grow { from { clip-path: inset(100% 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes pr-jump {
+  0% { opacity: 0; transform: translate(-90px, 50px) scale(0.5); }
+  60% { opacity: 1; transform: translate(6px, -12px) scale(1.04); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes pr-jump-up {
+  0% { opacity: 0; transform: translateY(40px) scale(0.6); }
+  60% { opacity: 1; transform: translateY(-8px) scale(1.04); }
+  100% { opacity: 1; transform: none; }
+}
+.pr-anim.armed .pimg { clip-path: inset(100% 100% 0 0); }
+.pr-anim.armed h2,
+.pr-anim.armed h2 ~ p { opacity: 0; }
+.pr-anim.in .pimg { animation: pr-grow 0.9s cubic-bezier(0.33, 1, 0.68, 1) both; }
+.pr-anim.in h2 { transform-origin: left bottom; animation: pr-jump 0.7s cubic-bezier(0.34, 1.4, 0.64, 1) both 0.7s; }
+.pr-anim.in h2 ~ p { animation: intro-fade 0.6s ease-out both 1.4s; }
+.pr-anim.in h2 ~ p ~ p { animation-delay: 1.6s; }
+/* Phones: the photo sits below the text, so the heading jumps up instead. */
+@media (max-width: 700px) {
+  .pr-anim.in h2 { animation-name: pr-jump-up; }
+}
+
+/* Home "Choosing a school keeps parents up at night" (client request,
+   2026-12-24), played when the section scrolls into view: the heading fades
+   in, then row by row each question grows downwards and its answer grows
+   from left to right. The insets are -12px so nothing ends up clipped. */
+@keyframes wq-down { from { clip-path: inset(-12px -12px calc(100% + 12px) -12px); } to { clip-path: inset(-12px); } }
+@keyframes wq-right { from { clip-path: inset(-12px calc(100% + 12px) -12px -12px); } to { clip-path: inset(-12px); } }
+.wq-anim.armed h2 { opacity: 0; }
+.wq-anim.armed .wq-q { clip-path: inset(-12px -12px calc(100% + 12px) -12px); }
+.wq-anim.armed .wq-a { clip-path: inset(-12px calc(100% + 12px) -12px -12px); }
+.wq-anim.in h2 { animation: intro-fade 0.6s ease-out both; }
+.wq-anim.in .wq-q { animation: wq-down 0.6s cubic-bezier(0.33, 1, 0.68, 1) both; animation-delay: calc(0.4s + var(--i) * 0.4s); }
+.wq-anim.in .wq-a { animation: wq-right 0.8s cubic-bezier(0.33, 1, 0.68, 1) both; animation-delay: calc(0.7s + var(--i) * 0.4s); }
+
+/* Home "We grow with your child, stage by stage" (client request,
+   2026-12-24), played when the section scrolls into view:
+   0.0 s  heading pops in;
+   0.3 s  "Explore academics" grows from left to right;
+   0.8 s  first card fades in;
+   1.3 s  each later card slides out from under the one before it, 0.5 s
+          apart (offsets measured in Home.tsx), its text fading in as it goes;
+   2.9 s  the note under the cards fades in. */
+@keyframes st-out {
+  0% { opacity: 0; transform: translate(var(--dx, 0), var(--dy, 0)); }
+  1% { opacity: 1; }
+  100% { opacity: 1; transform: none; }
+}
+.st-anim.armed h2,
+.st-anim.armed .stage,
+.st-anim.armed .stage > *,
+.st-anim.armed .stages + p { opacity: 0; }
+.st-anim.armed h2 + .btn { clip-path: inset(-12px calc(100% + 12px) -12px -12px); }
+.st-anim.in h2 { transform-origin: left center; animation: intro-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.st-anim.in h2 + .btn { animation: wq-right 0.6s cubic-bezier(0.33, 1, 0.68, 1) both 0.3s; }
+.st-anim.in .stage {
+  --at: calc(0.8s + var(--i) * 0.5s);
+  position: relative; z-index: calc(10 - var(--i));
+  animation: st-out 0.5s cubic-bezier(0.33, 1, 0.68, 1) both var(--at);
+}
+.st-anim.in .stage:first-child { animation: intro-fade 0.5s ease-out both 0.8s; }
+.st-anim.in .stage > * { animation: intro-fade 0.5s ease-out both calc(var(--at) + 0.15s); }
+.st-anim.in .stages + p { animation: intro-fade 0.6s ease-out both 2.9s; }
+
+/* Home "Picture an ordinary Tuesday here" (client request, 2026-12-24),
+   played when the section scrolls into view: the heading fades in, the
+   photos grow out from their centres one after another, then the captions
+   and the note under the photos fade in. */
+@keyframes tu-grow { from { opacity: 0; transform: scale(0.2); } to { opacity: 1; transform: none; } }
+.tu-anim.armed h2,
+.tu-anim.armed .life img,
+.tu-anim.armed .life figcaption,
+.tu-anim.armed .life + p { opacity: 0; }
+.tu-anim.in h2 { animation: intro-fade 0.6s ease-out both; }
+.tu-anim.in .life img { animation: tu-grow 0.7s cubic-bezier(0.33, 1, 0.68, 1) both 0.3s; }
+.tu-anim.in .life figcaption { animation: intro-fade 0.5s ease-out both 1.1s; }
+.tu-anim.in .life > :nth-child(2) img { animation-delay: 0.45s; }
+.tu-anim.in .life > :nth-child(3) img { animation-delay: 0.6s; }
+.tu-anim.in .life > :nth-child(4) img { animation-delay: 0.75s; }
+.tu-anim.in .life > :nth-child(2) figcaption { animation-delay: 1.2s; }
+.tu-anim.in .life > :nth-child(3) figcaption { animation-delay: 1.3s; }
+.tu-anim.in .life > :nth-child(4) figcaption { animation-delay: 1.4s; }
+.tu-anim.in .life + p { animation: intro-fade 0.6s ease-out both 1.7s; }
+
+/* Home "Which one is near you?" branch picker (client request, 2026-12-24),
+   played when the section scrolls into view:
+   0.0 s  heading and the branch card fade in together;
+   0.4 s  the card's lines reveal downwards, one after another;
+   0.6 s  the line under the heading fades in;
+   0.8 s  the branch buttons grow from their centres in random order
+          (delays set in Home.tsx), over about a second;
+   1.2 s  "Open branch page" grows from left to right. */
+.bp-anim.armed h2,
+.bp-anim.armed h2 + p,
+.bp-anim.armed .brp,
+.bp-anim.armed .brg > * { opacity: 0; }
+.bp-anim.armed .brp > :not(.btn) { clip-path: inset(-12px -12px calc(100% + 12px) -12px); }
+.bp-anim.armed .brp > .btn { clip-path: inset(-12px calc(100% + 12px) -12px -12px); }
+.bp-anim.in h2,
+.bp-anim.in .brp { animation: intro-fade 0.6s ease-out both; }
+.bp-anim.in .brp > :not(.btn) { animation: wq-down 0.5s cubic-bezier(0.33, 1, 0.68, 1) both; animation-delay: calc(0.4s + var(--k, 0) * 0.15s); }
+.bp-anim.in .brp > .btn { animation: wq-right 0.6s cubic-bezier(0.33, 1, 0.68, 1) both 1.2s; }
+.bp-anim.in h2 + p { animation: intro-fade 0.6s ease-out both 0.6s; }
+.bp-anim.in .brg > * { animation: tu-grow 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both var(--d, 0.8s); }
+
+/* Home admissions section (client request, 2026-12-24).
+   The "Admissions are open" card, when it scrolls into view:
+   0.0 s  card fades in; 0.2 s heading pops in; 0.5 s text fades in;
+   0.8 s  the two buttons pop in.
+   The steps, when their heading scrolls into view (and no sooner than the
+   card's animation allows, --sd, set in Home.tsx):
+   0.0 s  "From first call to first day." pops in;
+   0.4 s  the line grows from left to right (top to bottom on phones), one
+          segment every 0.6 s. As it reaches each checkpoint, the dot pops
+          and that step's text jumps out of it. */
+@keyframes ad-jump {
+  0% { opacity: 0; transform: translate(-6px, -24px) scale(0.2); }
+  60% { opacity: 1; transform: translate(2px, 4px) scale(1.04); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes ad-grow { to { transform: none; } }
+.ad-anim.armed .adp,
+.ad-anim.armed .adp h2,
+.ad-anim.armed .adp p,
+.ad-anim.armed .adp .cta > * { opacity: 0; }
+.ad-anim.in .adp { animation: intro-fade 0.6s ease-out both; }
+.ad-anim.in .adp h2 { transform-origin: left center; animation: intro-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both 0.2s; }
+.ad-anim.in .adp p { animation: intro-fade 0.6s ease-out both 0.5s; }
+.ad-anim.in .adp .cta > * { animation: intro-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both 0.8s; }
+.ad-anim.in .adp .cta > * + * { animation-delay: 0.95s; }
+
+.ad-steps.armed,
+.ad-steps.armed + .steps li > * { opacity: 0; }
+.ad-steps.armed + .steps li { border-top-color: transparent; }
+.ad-steps.armed + .steps li::before { z-index: 1; transform: scale(0); }
+.ad-steps.armed + .steps li::after {
+  content: ''; position: absolute; left: 0; right: 0; top: -3px; height: 3px;
+  background: #0A4047; transform: scaleX(0); transform-origin: left;
+}
+.ad-steps + .steps li:nth-child(2) { --i: 1; }
+.ad-steps + .steps li:nth-child(3) { --i: 2; }
+.ad-steps + .steps li:nth-child(4) { --i: 3; }
+.ad-steps.in { transform-origin: left center; animation: intro-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both var(--sd, 0s); }
+.ad-steps.in + .steps li { --t: calc(var(--sd, 0s) + 0.4s + var(--i, 0) * 0.6s); }
+.ad-steps.in + .steps li::after { animation: ad-grow 0.6s linear both var(--t); }
+.ad-steps.in + .steps li::before { animation: ad-grow 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both var(--t); }
+.ad-steps.in + .steps li > * { transform-origin: left top; animation: ad-jump 0.6s cubic-bezier(0.33, 1, 0.68, 1) both calc(var(--t) + 0.05s); }
+.ad-steps.in + .steps li > p { animation-delay: calc(var(--t) + 0.15s); }
+@media (max-width: 600px) {
+  .ad-steps.armed + .steps li { border-left-color: transparent; }
+  .ad-steps.armed + .steps li::after {
+    left: -3px; right: auto; top: 0; bottom: 0; width: 3px; height: auto;
+    transform: scaleY(0); transform-origin: top;
+  }
+  .ad-steps.armed + .steps li:last-child::after { display: none; }
+}
+
+/* Home parent quote (client request, 2026-12-24), played when the section
+   scrolls into view: the pink card fades in while the quote fades in from
+   left to right (a soft-edged mask sweeping across), and when the sweep
+   reaches the photo, the photo pops out. */
+@keyframes tm-sweep { from { -webkit-mask-position: 100% 0; mask-position: 100% 0; } to { -webkit-mask-position: 0 0; mask-position: 0 0; } }
+@keyframes tm-pop {
+  0% { opacity: 0; transform: scale(0.5); }
+  60% { opacity: 1; transform: scale(1.06); }
+  100% { opacity: 1; transform: none; }
+}
+.tm-anim.armed .tm-card,
+.tm-anim.armed .tm-card > img { opacity: 0; }
+.tm-anim.armed blockquote {
+  -webkit-mask-image: linear-gradient(90deg, #000 33.3%, transparent 66.7%);
+  mask-image: linear-gradient(90deg, #000 33.3%, transparent 66.7%);
+  -webkit-mask-size: 300% 100%; mask-size: 300% 100%;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-position: 100% 0; mask-position: 100% 0;
+}
+.tm-anim.in .tm-card { animation: intro-fade 0.7s ease-out both; }
+.tm-anim.in blockquote { animation: tm-sweep 1.2s ease-in-out both 0.2s; }
+.tm-anim.in .tm-card > img { animation: tm-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both 1.3s; }
+
+/* Home "Lately at school" news (client request, 2026-12-24), played when the
+   section scrolls into view:
+   0.0 s  heading pops in;
+   0.3 s  the big news card grows out from its centre;
+   1.0 s  the small cards slide out from under the big card, 0.25 s apart
+          (offsets measured in Home.tsx);
+   each card's text fades in once the card is in place. */
+@keyframes nw-out {
+  0% { opacity: 0; transform: translate(var(--dx, 0), var(--dy, 0)) scale(0.5); }
+  1% { opacity: 1; }
+  100% { opacity: 1; transform: none; }
+}
+.nw-anim.armed h2,
+.nw-anim.armed h2 + .btn,
+.nw-anim.armed .ev,
+.nw-anim.armed .side,
+.nw-anim.armed .ev > div > *,
+.nw-anim.armed .side > div > * { opacity: 0; }
+.nw-anim.armed .ev { position: relative; z-index: 2; }
+.nw-anim.in h2 { transform-origin: left center; animation: intro-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.nw-anim.in h2 + .btn { animation: intro-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both 0.2s; }
+.nw-anim.in .ev { animation: tu-grow 0.7s cubic-bezier(0.33, 1, 0.68, 1) both 0.3s; }
+.nw-anim.in .ev > div > * { animation: intro-fade 0.5s ease-out both 0.8s; }
+.nw-anim.in .side {
+  --at: calc(1s + var(--i, 0) * 0.25s);
+  animation: nw-out 0.7s cubic-bezier(0.33, 1, 0.68, 1) both var(--at);
+}
+.nw-anim.in .side > div > * { animation: intro-fade 0.5s ease-out both calc(var(--at) + 0.5s); }
+
+/* Home "Parents often ask" (client request, 2026-12-24), played when the
+   section scrolls into view: the heading fades in, then the questions (and
+   the open answer) reveal downwards, one after another, 0.15 s apart. */
+.fq-anim.armed h2 { opacity: 0; }
+.fq-anim.armed details { clip-path: inset(-12px -12px calc(100% + 12px) -12px); }
+.fq-anim.in h2 { animation: intro-fade 0.6s ease-out both; }
+.fq-anim.in details { animation: wq-down 0.5s cubic-bezier(0.33, 1, 0.68, 1) both; animation-delay: calc(0.3s + var(--i, 0) * 0.15s); }
+
+/* Home enquiry section, "Come and see it for yourself" (client request,
+   2026-12-24), played when it scrolls into view: the heading pops in, the
+   text and the form card fade in, the form's fields fade in row by row from
+   top to bottom (rows numbered in sections.tsx), and "Send enquiry" pops in
+   last. */
+@keyframes eq-drop { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+.eq-anim.armed h2,
+.eq-anim.armed .ct p,
+.eq-anim.armed form,
+.eq-anim.armed form > :not([aria-hidden]) { opacity: 0; }
+.eq-anim.in h2 { transform-origin: left center; animation: intro-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.eq-anim.in .ct p { animation: intro-fade 0.6s ease-out both 0.3s; }
+.eq-anim.in form { animation: intro-fade 0.6s ease-out both 0.3s; }
+.eq-anim.in form > :not([aria-hidden]) { animation: eq-drop 0.45s ease-out both; animation-delay: calc(0.6s + var(--k, 0) * 0.12s); }
+/* :not([aria-hidden]) only to outrank the rule above, so the button pops instead. */
+.eq-anim.in form > button:not([aria-hidden]) { animation: intro-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both; animation-delay: calc(0.7s + var(--k, 0) * 0.12s); }
+
+/* Home Public Disclosure strip: heading and text fade in, then
+   "View documents" grows from left to right. */
+.dc-anim.armed h2,
+.dc-anim.armed h2 + p { opacity: 0; }
+.dc-anim.armed .btn { clip-path: inset(-12px calc(100% + 12px) -12px -12px); }
+.dc-anim.in h2 { animation: intro-fade 0.6s ease-out both; }
+.dc-anim.in h2 + p { animation: intro-fade 0.6s ease-out both 0.2s; }
+.dc-anim.in .btn { animation: wq-right 0.6s cubic-bezier(0.33, 1, 0.68, 1) both 0.5s; }
+
+/* Home footer: the logo pops in while the other lines fade in from top to
+   bottom (rows numbered in Footer.tsx). */
+.ft-anim.armed .fa > img,
+.ft-anim.armed .ftg > * > :not(img),
+.ft-anim.armed > p { opacity: 0; }
+.ft-anim.in .fa > img { transform-origin: left center; animation: intro-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.ft-anim.in .ftg > * > :not(img),
+.ft-anim.in > p { animation: eq-drop 0.45s ease-out both; animation-delay: calc(0.15s + var(--k, 0) * 0.08s); }

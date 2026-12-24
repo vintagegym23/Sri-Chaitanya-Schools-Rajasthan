@@ -23,10 +23,12 @@ interface HeaderProps {
   accent?: string;
   /** Branch pages: in-page links that replace the main menu. */
   localLinks?: NavLink[];
+  /** Home page: play the opening animation (logo, then links, then the button). */
+  intro?: boolean;
 }
 
 /** Sticky site header with the main menu, desktop panels and phone menu. */
-export function Header({ label, homeHref, enquireHref, accent, localLinks }: HeaderProps) {
+export function Header({ label, homeHref, enquireHref, accent, localLinks, intro }: HeaderProps) {
   const [panel, setPanel] = useState<PanelKey | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -61,7 +63,7 @@ export function Header({ label, homeHref, enquireHref, accent, localLinks }: Hea
   const toggle = (key: PanelKey) => setPanel((p) => (p === key ? null : key));
 
   return (
-    <div className="hd" ref={rootRef} onClickCapture={onClickCapture}>
+    <div className={intro ? 'hd intro' : 'hd'} ref={rootRef} onClickCapture={onClickCapture}>
       <div className="page relative">
         <div className="shell py-[12px]">
           <div className="flex items-center justify-between gap-[18px] min-h-[56px]">
