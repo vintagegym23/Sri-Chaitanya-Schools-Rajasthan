@@ -5,6 +5,7 @@
  */
 import type { ReactNode } from 'react';
 import { EnquiryForm } from './EnquiryForm';
+import { StageIcon } from './StageIcons';
 import { numberByRow, useReveal } from '../lib/useReveal';
 
 /** Card backgrounds, in the order the design uses them. */
@@ -105,12 +106,25 @@ export interface Card {
 }
 
 /** Coloured cards (stages, values, documents), four across on desktop. */
-export function CardGrid({ cards, titleSize = 25 }: { cards: Card[]; titleSize?: 25 | 27 }) {
+export function CardGrid({
+  cards,
+  titleSize = 25,
+  animatedIcons = false,
+}: {
+  cards: Card[];
+  titleSize?: 25 | 27;
+  /** Draw the stage icons inline so they can animate (home page). */
+  animatedIcons?: boolean;
+}) {
+  const iconClass = 'h-[112px] w-auto mt-[4px] mx-0 mb-[34px]';
   return (
     <div className="stages grid grid-cols-[repeat(auto-fit,minmax(min(100%,250px),1fr))] gap-[16px]">
       {cards.map((c, i) => (
         <div key={c.title} className={`stage ${cardColours[i % 4]} rounded-[22px] p-[26px]`}>
-          {c.icon && <img className="h-[112px] w-auto mt-[4px] mx-0 mb-[34px]" src={c.icon} alt="" loading="lazy" />}
+          {c.icon &&
+            ((animatedIcons && <StageIcon src={c.icon} className={`block ${iconClass}`} />) || (
+              <img className={iconClass} src={c.icon} alt="" loading="lazy" />
+            ))}
           <h3 className={`mt-0 mb-[6px] ${titleSize === 27 ? 't-card-27' : 't-card-25'}`}>{c.title}</h3>
           <p className="my-0 text-[17px] text-ink-2">{c.text}</p>
         </div>
@@ -149,13 +163,26 @@ export function PhotoGrid({ photos }: { photos: Photo[] }) {
 }
 
 /** Numbered timeline. Steps with no text show the heading alone. */
-export function StepList({ steps }: { steps: { title: string; text: string | null }[] }) {
+export function StepList({
+  steps,
+  trail = false,
+}: {
+  steps: { title: string; text: string | null }[];
+  /** Add the glowing head and checkpoint ring used by the scroll-drawn line (home page). */
+  trail?: boolean;
+}) {
   return (
     <ol className="steps list-none m-0 p-0 grid grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-x-0 gap-y-[40px]">
       {steps.map((s) => (
         <li key={s.title}>
           <h3 className="mt-0 mb-[6px] t-card-25">{s.title}</h3>
           {s.text && <p className="my-0 pr-[28px]">{s.text}</p>}
+          {trail && (
+            <>
+              <span className="sx-head" aria-hidden="true" />
+              <span className="sx-ring" aria-hidden="true" />
+            </>
+          )}
         </li>
       ))}
     </ol>

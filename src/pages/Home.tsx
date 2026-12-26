@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router';
 import { branches, news, site, testimonials, unnamedBranchNumbers, type NewsItem } from '../data';
 import { pending, SHOW_PLACEHOLDERS } from '../lib/placeholders';
@@ -10,6 +10,7 @@ import { CardGrid, EnquirySection, ImageSplit, PhotoGrid, StepList } from '../co
 import { MainLayout } from '../components/MainLayout';
 import { stageCards } from '../data/content';
 import { useReveal } from '../lib/useReveal';
+import { useScrollTrail } from '../lib/useScrollTrail';
 
 export default function Home() {
   return (
@@ -39,8 +40,15 @@ function Hero() {
           <p className="hi-badge mt-0 mb-[22px] inline-block bg-white rounded-[10px] py-[8px] px-[16px] text-[16px] font-semibold text-ink">
             {admissionsBadge()}
           </p>
-          <Typewriter className="my-0 t-hero" text="Big futures start at the right school." />
-          <p className="hi-text mt-[24px] mb-[32px] max-w-[530px] text-[20px]">
+          <h1 className="hi-heading my-0 t-hero">
+            Big futures start at the{' '}
+            <span className="tw-u">
+              right school
+              <PencilLine />
+            </span>
+            .
+          </h1>
+          <p className="hi-text mt-[36px] mb-[32px] max-w-[530px] text-[20px]">
             CBSE schooling from Nursery upwards, with teachers who notice your child, lessons they take part in, and a
             branch close to home.
           </p>
@@ -66,59 +74,13 @@ function Hero() {
   );
 }
 
-/**
- * Hero heading typed out letter by letter. The whole text is in the HTML
- * (for search engines and screen readers); CSS reveals one letter at a time.
- */
-function Typewriter({ text, className }: { text: string; className: string }) {
-  const chars = [...text];
+/** Hand-drawn pencil underline: a main stroke and a lighter second pass. */
+function PencilLine() {
   return (
-    <h1 className={`tw ${className}`}>
-      {chars.map((ch, i) => (
-        <span key={i} className="tw-c" style={{ '--c': i } as CSSProperties}>
-          {ch}
-        </span>
-      ))}
-    </h1>
-  );
-}
-
-/* Stats count up from 0, this many ms after the stats bar starts fading in. */
-const COUNT_FROM = 800;
-const COUNT_FOR = 1500;
-
-/**
- * A stat that counts up to its value. The HTML carries the real value; the
- * count only runs if the stats bar's intro animation is still near its start
- * (so no count with reduced motion, or if the script arrives late).
- */
-function CountUp({ value }: { value: string }) {
-  const [shown, setShown] = useState(value);
-  const ref = useRef<HTMLDivElement>(null);
-  useLayoutEffect(() => {
-    if (!/^\d[\d,]*$/.test(value)) return;
-    const t = ref.current?.closest('.hi-stats')?.getAnimations()[0]?.currentTime;
-    if (typeof t !== 'number' || t > 600) return;
-    const target = Number(value.replace(/,/g, ''));
-    const format = (n: number) => (value.includes(',') ? n.toLocaleString('en-IN') : String(n));
-    const begin = performance.now() - t + COUNT_FROM;
-    let raf = 0;
-    const tick = (now: number) => {
-      const p = Math.min(1, Math.max(0, (now - begin) / COUNT_FOR));
-      setShown(format(Math.round(target * (1 - (1 - p) ** 3))));
-      if (p < 1) raf = requestAnimationFrame(tick);
-    };
-    setShown(format(0));
-    raf = requestAnimationFrame(tick);
-    return () => {
-      cancelAnimationFrame(raf);
-      setShown(value);
-    };
-  }, [value]);
-  return (
-    <div ref={ref} className="t-stat">
-      {shown}
-    </div>
+    <svg className="pencil" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path d="M4 14 C 58 7, 118 18, 178 10 S 268 8, 296 12" pathLength={1} />
+      <path className="pass2" d="M22 19 C 92 14, 196 19, 282 15" pathLength={1} />
+    </svg>
   );
 }
 
@@ -139,7 +101,7 @@ function Facts() {
       >
         {facts.map(([value, label]) => (
           <div key={label} className="py-[32px]">
-            <CountUp value={value} />
+            <div className="t-stat">{value}</div>
             <div className="mt-[8px]">{label}</div>
           </div>
         ))}
@@ -169,6 +131,21 @@ const worries: [string, string][] = [
 
 function Worries() {
   const ref = useReveal<HTMLElement>();
+  // The row whose answer is highlighted: the one hovered or tapped, or the
+  // one passing through the middle of the screen while scrolling.
+  const [active, setActive] = useState<number | null>(null);
+  const rows = useRef<(HTMLDivElement | null)[]>([]);
+  useEffect(() => {
+    if (!('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) setActive(Number((e.target as HTMLElement).dataset.i));
+      },
+      { rootMargin: '-45% 0px -45% 0px' },
+    );
+    rows.current.forEach((row) => row && io.observe(row));
+    return () => io.disconnect();
+  }, []);
   return (
     <section ref={ref} className="wq-anim sec bg-blush py-[76px]">
       <div className="shell">
@@ -176,11 +153,19 @@ function Worries() {
         {worries.map(([worry, answer], i) => (
           <div
             key={worry}
+            ref={(el) => {
+              rows.current[i] = el;
+            }}
+            data-i={i}
+            onClick={() => setActive(i)}
+            onMouseEnter={() => setActive(i)}
             style={{ '--i': i } as CSSProperties}
-            className="q grid grid-cols-[1fr_1.15fr] gap-x-[64px] gap-y-[24px] items-center py-[26px] [border-top:1.5px_solid_var(--color-blush-line)]"
+            className={`${active === i ? 'hl-on ' : ''}q grid grid-cols-[1fr_1.15fr] gap-x-[64px] gap-y-[24px] items-center py-[26px] [border-top:1.5px_solid_var(--color-blush-line)]`}
           >
             <p className="wq-q my-0 text-[20px]">{worry}</p>
-            <h3 className="wq-a my-0 t-card-25">{answer}</h3>
+            <h3 className="wq-a my-0 t-card-25">
+              <span className="hl">{answer}</span>
+            </h3>
           </div>
         ))}
       </div>
@@ -189,25 +174,8 @@ function Worries() {
 }
 
 
-/**
- * Before the stage cards animate, store each card's order and its offset to
- * the card before it, so it can slide out from under that card in any layout
- * (a row of four, two by two, or one column).
- */
-function measureStageCards(section: HTMLElement) {
-  const cards = [...section.querySelectorAll<HTMLElement>('.stage')];
-  cards.forEach((card, i) => {
-    card.style.setProperty('--i', String(i));
-    if (i === 0) return;
-    const a = cards[i - 1].getBoundingClientRect();
-    const b = card.getBoundingClientRect();
-    card.style.setProperty('--dx', `${a.left - b.left}px`);
-    card.style.setProperty('--dy', `${a.top - b.top}px`);
-  });
-}
-
 function Stages() {
-  const ref = useReveal<HTMLElement>(measureStageCards);
+  const ref = useReveal<HTMLElement>();
   return (
     <section ref={ref} id="academics" className="st-anim sec py-[80px]">
       <div className="shell">
@@ -217,7 +185,7 @@ function Stages() {
             Explore academics <Arrow />
           </Link>
         </div>
-        <CardGrid cards={stageCards} titleSize={27} />
+        <CardGrid cards={stageCards} titleSize={27} animatedIcons />
         <p className="mt-[22px] mb-0 text-[16px]">Classes offered differ by branch. Check yours below.</p>
       </div>
     </section>
@@ -307,6 +275,8 @@ function Admissions() {
     const wait = Math.max(0, cardStart + CARD_ANIM_MS - performance.now());
     h2.parentElement?.style.setProperty('--sd', `${Math.round(wait)}ms`);
   });
+  // The line through the four steps draws as the page scrolls.
+  useScrollTrail(stepsRef);
   return (
     <section ref={sectionRef} id="admissions" className="ad-anim sec py-[80px]">
       <div className="shell">
@@ -328,10 +298,15 @@ function Admissions() {
             </Link>
           </div>
         </div>
-        <h2 ref={stepsRef} className="ad-steps mt-0 mb-[52px] t-h2">
-          From first call to first day.
-        </h2>
-        <StepList steps={steps} />
+        {/* Pinned in place while scrolling draws the line (useScrollTrail). */}
+        <div className="pin">
+          <div className="pin-inner">
+            <h2 ref={stepsRef} className="ad-steps mt-0 mb-[52px] t-h2">
+              From first call to first day.
+            </h2>
+            <StepList steps={steps} trail />
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -381,23 +356,13 @@ function newsText(n: NewsItem) {
   return { headline, meta };
 }
 
-/**
- * Before the news cards animate, store each small card's order and its offset
- * to the big card's centre, so it can slide out from under the big card.
- */
-function measureNewsCards(section: HTMLElement) {
-  const lead = section.querySelector('.ev')?.getBoundingClientRect();
-  if (!lead) return;
-  section.querySelectorAll<HTMLElement>('.side').forEach((card, i) => {
-    const b = card.getBoundingClientRect();
-    card.style.setProperty('--i', String(i));
-    card.style.setProperty('--dx', `${lead.left + lead.width / 2 - (b.left + b.width / 2)}px`);
-    card.style.setProperty('--dy', `${lead.top + lead.height / 2 - (b.top + b.height / 2)}px`);
-  });
+/** Before the news cards animate, store each small card's order for its delay. */
+function numberNewsCards(section: HTMLElement) {
+  section.querySelectorAll<HTMLElement>('.side').forEach((card, i) => card.style.setProperty('--i', String(i)));
 }
 
 function LatestNews() {
-  const ref = useReveal<HTMLElement>(measureNewsCards);
+  const ref = useReveal<HTMLElement>(numberNewsCards);
   const items = news.map((n) => ({ n, text: newsText(n) })).filter((x) => x.text);
   if (items.length === 0) return null;
   const [lead, ...rest] = items;
